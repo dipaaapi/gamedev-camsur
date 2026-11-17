@@ -1,5 +1,5 @@
 <!-- Main Content (Hero) -->
-<main id="home" class="flex-grow flex items-center justify-center pt-32 pb-0 px-6 relative bg-[#0b215e] overflow-hidden">
+<main id="home" class="flex-grow min-h-screen flex items-stretch justify-center pt-32 pb-0 px-6 relative bg-[#0b215e] overflow-hidden">
     <!-- Floating Elements Background & Network Pattern -->
     <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
         <!-- Simple subtle gradient glow -->
@@ -25,22 +25,29 @@
             <p class="text-[1.15rem] md:text-2xl font-light leading-relaxed md:leading-loose mb-8 !text-slate-200 tracking-wide max-w-2xl animate-swipe-1">
                 Introducing the <span class="font-bold !text-white tracking-widest">Camsur Software Development Training Program</span>—a free and accessible opportunity for everyone to acquire essential coding and tech skills that can positively transform your life. Our vision is to position Camarines Sur as a leader in government-run IT hubs, with a special emphasis on game development.
             </p>
-            
-            <h2 class="text-3xl md:text-[2.5rem] font-extrabold !text-white mb-10 tracking-wider drop-shadow-md leading-tight animate-swipe-2">
-                Governor Luis Raymund <br class="hidden md:block"/> "LRay" M. Villafuerte
-            </h2>
-            
+
+            <h3 class="text-3xl md:text-[2.5rem] font-extrabold !text-white tracking-wider drop-shadow-md leading-tight animate-swipe-2">
+                Luis Raymund <br class="hidden md:block"/> "LRay" M. Villafuerte
+            </h3>
+
+            <h5 class="text-3xl md:text-[2.5rem] font-extrabold !text-white mb-10 tracking-wider drop-shadow-md leading-tight animate-swipe-2">
+                Governor
+            </h5>
+
             <div class="flex items-center justify-center lg:justify-start gap-8 mt-4 animate-swipe-3">
                 <!-- Province of CamSur Seal -->
                 <img src="{{ asset('logo.png') }}" alt="Province of Camarines Sur" class="w-20 h-20 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform" onerror="this.src='https://via.placeholder.com/100/1e293b/94a3b8?text=CS+Seal'">
                 <!-- Other Logo (Training Logo) -->
                 <img src="{{ asset('lray_logo.png') }}" alt="Training Program Logo" class="w-20 h-20 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform" onerror="this.src='https://via.placeholder.com/100/1e293b/94a3b8?text=Logo'">
+                <!-- SEAICT Logo -->
+                <img src="{{ asset('seaict_logo.png') }}" alt="Southeast Asian Institute of Computer Technology (SEAICT)" class="w-20 h-20 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform" onerror="this.src='https://via.placeholder.com/100/1e293b/94a3b8?text=SEAICT'">
             </div>
         </div>
-        
+
         <!-- Right Side: Governor Portrait -->
-        <div class="w-full lg:w-1/2 flex justify-center lg:justify-end items-end h-full self-end">
-            <img src="{{ asset('govlray.png') }}" alt="Gov. Luis Lray Villafuerte" class="relative w-full max-w-[32rem] xl:max-w-[42rem] h-auto drop-shadow-[0_15px_35px_rgba(0,0,0,0.6)] hover:scale-[1.02] transition-transform duration-500 origin-bottom" onerror="this.src='https://via.placeholder.com/600x700/1e293b/94a3b8?text=Governor+Portrait'">
+        <div class="relative w-full lg:w-1/2 flex justify-center lg:justify-end items-end lg:self-end lg:h-[80vh] xl:h-[min(80vh,42rem)]">
+            <div class="absolute bottom-0 right-[10%] h-2/3 w-2/3 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+            <img src="{{ asset('govlray.png') }}" alt="Gov. Luis Lray Villafuerte" class="relative block z-10 h-[40vh] sm:h-[48vh] lg:h-full max-h-[42rem] w-auto max-w-full object-contain object-bottom drop-shadow-[0_15px_35px_rgba(0,0,0,0.6)] hover:scale-[1.02] transition-transform duration-500 origin-bottom" onerror="this.src='https://via.placeholder.com/600x700/1e293b/94a3b8?text=Governor+Portrait'">
         </div>
     </div>
 </main>

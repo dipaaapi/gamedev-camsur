@@ -21,17 +21,17 @@
             <!-- Basic Course Section -->
             <a href="{{ route('courses.basic') }}" class="flex flex-col justify-between bg-slate-800/30 border border-slate-700/50 rounded-3xl p-8 md:p-10 backdrop-blur-sm text-center hover:bg-slate-800/50 transition-all duration-300 group">
                 <div>
-                    <div class="course-banner group-hover:scale-105 transition-transform">
+                    <div class="course-banner">
                         <span class="text-2xl md:text-3xl font-extrabold text-white tracking-widest uppercase">BASIC COURSE</span>
                     </div>
-                    
+
                     <ul class="course-list text-left inline-block text-slate-300 text-lg md:text-xl font-bold tracking-wide mt-4 mx-auto w-full max-w-lg">
                         <li>Beginner Course: C#</li>
                         <li>Basic Game Development Course</li>
                         <li>3-Months Basic Training Program</li>
                     </ul>
                 </div>
-                
+
                 <div class="mt-8">
                     <div class="enroll-banner">
                         <span class="text-lg font-bold text-white tracking-widest uppercase">VIEW DETAILS</span>
@@ -42,10 +42,10 @@
             <!-- Advanced Course Section -->
             <a href="{{ route('courses.advanced') }}" class="flex flex-col justify-between bg-slate-800/30 border border-slate-700/50 rounded-3xl p-8 md:p-10 backdrop-blur-sm text-center hover:bg-slate-800/50 transition-all duration-300 group">
                 <div>
-                    <div class="course-banner group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);">
+                    <div class="course-banner" style="background: linear-gradient(135deg, #7c3aed, #4c1d95);">
                         <span class="text-2xl md:text-3xl font-extrabold text-white tracking-widest uppercase">ADVANCED COURSE</span>
                     </div>
-                    
+
                     <ul class="course-list text-left inline-block text-slate-300 text-lg md:text-xl font-bold tracking-wide mt-4 mx-auto w-full max-w-lg">
                         <li>Advanced Programming: C++ & Patterns</li>
                         <li>3D Game Architecture & Optimization</li>
@@ -53,7 +53,7 @@
                         <li>6-Months Advanced Incubation Program</li>
                     </ul>
                 </div>
-                
+
                 <div class="mt-8">
                     <div class="enroll-banner" style="background: linear-gradient(135deg, #8b5cf6, #5b21b6);">
                         <span class="text-lg font-bold text-white tracking-widest uppercase">VIEW DETAILS</span>

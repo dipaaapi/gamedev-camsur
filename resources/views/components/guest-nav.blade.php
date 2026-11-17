@@ -23,7 +23,12 @@
                     </button>
                     
                     <!-- Full-Width Mega Dropdown Menu -->
-                    <div :class="menuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-2 pointer-events-none'" class="mega-dropdown-panel absolute top-20 left-0 right-0 w-full bg-slate-950/98 backdrop-blur-md border-b border-slate-800/80 shadow-2xl transition-all duration-300 z-50">
+                    <div
+                        x-cloak
+                        :class="menuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-2 pointer-events-none'"
+                        :inert="!menuOpen"
+                        :aria-hidden="!menuOpen"
+                        class="mega-dropdown-panel absolute top-20 left-0 right-0 w-full bg-slate-950/98 backdrop-blur-md border-b border-slate-800/80 shadow-2xl transition-all ease-in-out duration-300 z-50">
                         <div class="max-w-7xl mx-auto px-12 py-8 grid grid-cols-1 md:grid-cols-4 gap-8">
                             
                             <!-- Column 1: Explore -->
@@ -47,7 +52,7 @@
                                         About Us
                                     </a>
                                     <!-- Public Info with Sub-menu -->
-                                    <div x-data="{ subOpen: {{ $activePage === 'public-info' ? 'true' : 'false' }} }" class="flex flex-col gap-2">
+                                    <div x-data="{ subOpen: false }" class="flex flex-col gap-2">
                                         <button @click="subOpen = !subOpen" class="text-slate-300 hover:text-white transition-colors flex items-center justify-between normal-case tracking-normal text-base font-semibold w-full text-left cursor-pointer">
                                             <div class="flex items-center gap-2.5">
                                                 <span class="w-2 h-2 bg-amber-500 rounded-full shadow-[0_0_8px_#f59e0b]"></span>
@@ -57,7 +62,7 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                             </svg>
                                         </button>
-                                        <div x-show="subOpen" x-transition class="pl-4 flex flex-col gap-2 border-l border-slate-800 ml-1 mt-1">
+                                        <div x-cloak x-show="subOpen" x-transition class="pl-4 flex flex-col gap-2 border-l border-slate-800 ml-1 mt-1">
                                             <a href="{{ route('public-info', ['tab' => 'calendar']) }}" class="text-slate-400 hover:text-white transition-colors text-sm font-medium normal-case tracking-normal flex items-center gap-2 py-1">
                                                 <span class="w-1.5 h-1.5 bg-amber-500/60 rounded-full"></span>
                                                 Calendar

@@ -8,6 +8,7 @@ use App\Models\TeacherDeployment;
 use App\Models\User;
 use App\Models\ActivityLog;
 use App\Notifications\ContactMessageReplied;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -98,6 +99,57 @@ class ContactMessageController extends Controller
             }
         }
         return false;
+    }
+
+    public function guestStore(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'pronouns' => 'nullable|string|max:255',
+            'mobile_number' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
+            'purpose' => 'required|string|max:255',
+            'other_purpose' => 'nullable|string|max:255',
+            'message' => 'required|string',
+        ]);
+
+        if ($validated['purpose'] === 'Other' && ! empty($validated['other_purpose'])) {
+            $validated['purpose'] = 'Other: '.$validated['other_purpose'];
+        }
+        unset($validated['other_purpose']);
+
+        $isFlagged = $this->hasProfanity($validated['message']);
+        $validated['is_flagged'] = $isFlagged;
+
+        $existing = ContactMessage::where(function ($query) use ($validated) {
+            if (! empty($validated['email'])) {
+                $query->where('email', $validated['email']);
+            }
+
+            $query->orWhere('mobile_number', $validated['mobile_number'])
+                ->orWhere('name', $validated['name']);
+        })
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        if ($existing) {
+            ContactMessageReply::create([
+                'contact_message_id' => $existing->id,
+                'user_id' => null,
+                'message' => $validated['message'],
+                'is_flagged' => $isFlagged,
+            ]);
+
+            $existing->status = 'Pending';
+            if ($isFlagged) {
+                $existing->is_flagged = true;
+            }
+            $existing->save();
+        } else {
+            ContactMessage::create($validated);
+        }
+
+        return back()->with('success', 'Thank you for contacting us! We will get back to you soon.');
     }
 
     /**

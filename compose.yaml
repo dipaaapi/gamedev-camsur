@@ -1,0 +1,80 @@
+# Live / default:   docker compose up -d                 -> app + nginx only, DB from .env (AWS RDS)
+# Local dev:        docker compose --profile local up -d -> also mysql, phpmyadmin, vite
+#                   (.env.docker-local, if present, points the app at the local mysql)
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - path: .env.docker-local
+        required: false
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false   # mysql only exists with --profile local
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    profiles: [local]
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: gamedev-camsur
+    ports:
+      # Host port 3307 so it does not clash with a local MySQL (XAMPP/Laragon) on 3306.
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Every .sql file here is imported once, the first time the mysql_data volume is created.
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 120s
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: [local]
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: secret
+    ports:
+      # 8081 because another program on this PC already answers on localhost:8080.
+      - "127.0.0.1:8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  vite:
+    image: node:22-bookworm-slim
+    profiles: [local]
+    working_dir: /var/www/html
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/var/www/html
+      - node_modules:/var/www/html/node_modules
+
+volumes:
+  vendor:
+  node_modules:
+  mysql_data:

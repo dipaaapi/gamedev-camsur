@@ -7,6 +7,39 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Local development with Docker
+
+Requirements: Docker Desktop with Docker Compose.
+
+Start the application from the project directory:
+
+```sh
+docker compose up --build
+```
+
+Open the app at [http://localhost:8000](http://localhost:8000). The first start
+installs PHP and Node dependencies, creates `.env` if needed, generates the
+application key, and runs migrations. The Laravel app, MySQL 8.0, phpMyAdmin
+and the Vite development server run in separate containers.
+
+The database is MySQL (`gamedev-camsur`, user `root`, password `secret`). On
+the first start, MySQL imports every `.sql` file in `docker/mysql/init/`
+(currently `gamedev-camsur.sql`). Browse the tables in phpMyAdmin at
+[http://localhost:8081](http://localhost:8081), or connect HeidiSQL to
+`127.0.0.1` port `3307`. The import runs only while the `mysql_data` volume is
+empty; to re-import the dump, run `docker compose down --volumes` and start
+again.
+
+Source files are bind-mounted into the containers. Vite watches files using
+polling, so edits to JavaScript, CSS, and Blade views are picked up while
+containers are running; frontend updates use HMR/live refresh. The Vite server
+is available at port `5173`.
+
+Stop the containers with `Ctrl+C`, or run `docker compose down` in another
+terminal. Dependencies and the MySQL data are retained. To remove Docker
+volumes, including installed dependencies and the database, run
+`docker compose down --volumes`.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
