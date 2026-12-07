@@ -36,8 +36,9 @@ services:
       MYSQL_ROOT_PASSWORD: secret
       MYSQL_DATABASE: gamedev-camsur
     ports:
-      # Host port 3307 so it does not clash with a local MySQL (XAMPP/Laragon) on 3306.
-      - "127.0.0.1:3307:3306"
+      # Host port 3309 by default: 3306 is XAMPP/Laragon, 3307/3308 are used by other
+      # CamSur projects on this PC. Override with FORWARD_DB_PORT if needed.
+      - "127.0.0.1:${FORWARD_DB_PORT:-3309}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       # Every .sql file here is imported once, the first time the mysql_data volume is created.
@@ -57,8 +58,9 @@ services:
       PMA_USER: root
       PMA_PASSWORD: secret
     ports:
-      # 8081 because another program on this PC already answers on localhost:8080.
-      - "127.0.0.1:8081:80"
+      # 8082 by default: 8080 and 8081 are already used by other projects on this PC.
+      # Override with FORWARD_PMA_PORT if needed.
+      - "127.0.0.1:${FORWARD_PMA_PORT:-8082}:80"
     depends_on:
       mysql:
         condition: service_healthy

@@ -14,7 +14,7 @@ Requirements: Docker Desktop with Docker Compose.
 Start the application from the project directory:
 
 ```sh
-docker compose up --build
+docker compose --profile local up --build
 ```
 
 Open the app at [http://localhost:8000](http://localhost:8000). The first start
@@ -25,8 +25,8 @@ and the Vite development server run in separate containers.
 The database is MySQL (`gamedev-camsur`, user `root`, password `secret`). On
 the first start, MySQL imports every `.sql` file in `docker/mysql/init/`
 (currently `gamedev-camsur.sql`). Browse the tables in phpMyAdmin at
-[http://localhost:8081](http://localhost:8081), or connect HeidiSQL to
-`127.0.0.1` port `3307`. The import runs only while the `mysql_data` volume is
+[http://localhost:8082](http://localhost:8082), or connect HeidiSQL to
+`127.0.0.1` port `3309`. The import runs only while the `mysql_data` volume is
 empty; to re-import the dump, run `docker compose down --volumes` and start
 again.
 
