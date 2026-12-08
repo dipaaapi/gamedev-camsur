@@ -31,3 +31,5 @@ Thumbs.db
 # User uploads and database dumps (may contain personal data)
 /public/id_pictures/*
 /docker/mysql/init/*.sql
+# The project's own dump is shared so a fresh Docker setup has the same data.
+!/docker/mysql/init/gamedev-camsur.sql
