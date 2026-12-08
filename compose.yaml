@@ -32,6 +32,7 @@ services:
   mysql:
     image: mysql:8.0
     profiles: [local]
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: secret
       MYSQL_DATABASE: gamedev-camsur
@@ -53,6 +54,7 @@ services:
   phpmyadmin:
     image: phpmyadmin:5
     profiles: [local]
+    restart: unless-stopped
     environment:
       PMA_HOST: mysql
       PMA_USER: root
@@ -68,6 +70,7 @@ services:
   vite:
     image: node:22-bookworm-slim
     profiles: [local]
+    restart: unless-stopped
     working_dir: /var/www/html
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     ports:
